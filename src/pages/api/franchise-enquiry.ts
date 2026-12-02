@@ -339,13 +339,106 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     const formData = await request.json();
 
-    const firstName = formData.first_name as string;
-    const lastName = formData.last_name as string;
-    const phone = formData.phone as string;
-    const email = formData.email as string;
-    const location = formData.location as string;
-    const timeline = formData.timeline as string;
-    const fundCapacity = formData.fund_capacity as string;
+    // 1. Honeypot - real people never see or fill this field.
+    // Return a fake success so the bot doesn't learn it was caught.
+    if (formData.company_website) {
+      return new Response(
+        JSON.stringify({
+          success: true,
+          message: "Thank you for your enquiry! We'll be in touch within 2-3 business days."
+        }),
+        { status: 200 }
+      );
+    }
+
+    // 2. Validate reCAPTCHA
+    const recaptchaResponse = formData['g-recaptcha-response'];
+
+    if (!recaptchaResponse || typeof recaptchaResponse !== 'string') {
+      return new Response(
+        JSON.stringify({
+          success: false,
+          message: 'Please complete the reCAPTCHA verification'
+        }),
+        { status: 400 }
+      );
+    }
+
+    // Skip reCAPTCHA validation on localhost
+    const isDev = import.meta.env.DEV;
+
+    if (!isDev) {
+      const recaptchaVerify = await fetch(
+        'https://www.google.com/recaptcha/api/siteverify',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({
+            secret: import.meta.env.RECAPTCHA_SECRET_KEY,
+            response: recaptchaResponse,
+          }).toString()
+        }
+      );
+
+      const recaptchaResult = await recaptchaVerify.json();
+
+      if (!recaptchaResult.success) {
+        return new Response(
+          JSON.stringify({
+            success: false,
+            message: 'reCAPTCHA verification failed. Please try again.'
+          }),
+          { status: 400 }
+        );
+      }
+    }
+
+    // 3. Extract and clean form data
+    // Raw values (trimmed and length-capped) go to Supabase so the dashboard
+    // shows names like O'Brien properly. Escaped copies go into the email HTML
+    // so nobody can inject links or markup into mail sent from LeWrap.
+    const clean = (value: unknown, maxLength = 200): string =>
+      String(value ?? '').trim().slice(0, maxLength);
+
+    const escapeHtml = (value: string): string =>
+      value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+    const rawEmail = clean(formData.email, 254);
+    const emailPattern = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/;
+
+    if (!emailPattern.test(rawEmail)) {
+      return new Response(
+        JSON.stringify({
+          success: false,
+          message: 'Please enter a valid email address.'
+        }),
+        { status: 400 }
+      );
+    }
+
+    const raw = {
+      firstName: clean(formData.first_name, 100),
+      lastName: clean(formData.last_name, 100),
+      phone: clean(formData.phone, 40),
+      email: rawEmail,
+      location: clean(formData.location, 200),
+      timeline: clean(formData.timeline, 50),
+      fundCapacity: clean(formData.fund_capacity, 50),
+    };
+
+    // Escaped versions, used ONLY inside the email HTML templates below
+    const firstName = escapeHtml(raw.firstName);
+    const lastName = escapeHtml(raw.lastName);
+    const phone = escapeHtml(raw.phone);
+    const email = escapeHtml(raw.email);
+    const location = escapeHtml(raw.location);
+    const timeline = escapeHtml(raw.timeline);
+    const fundCapacity = escapeHtml(raw.fundCapacity);
 
     // Create email transporter
     const transporter = nodemailer.createTransport({
@@ -628,7 +721,7 @@ export const POST: APIRoute = async ({ request }) => {
     await transporter.sendMail({
       from: import.meta.env.EMAIL_FROM,
       to: import.meta.env.EMAIL_FRANCHISE,
-      replyTo: email,
+      replyTo: raw.email,
       subject: 'Franchise Enquiry from LeWrap Website',
       html: internalEmailHTML,
     });
@@ -636,7 +729,7 @@ export const POST: APIRoute = async ({ request }) => {
     // Send confirmation email to customer
     await transporter.sendMail({
       from: import.meta.env.EMAIL_FROM,
-      to: email,
+      to: raw.email,
       subject: 'Thank You for Your LeWrap Franchise Enquiry',
       html: customerEmailHTML,
     });
@@ -650,13 +743,13 @@ export const POST: APIRoute = async ({ request }) => {
     const { error: supabaseError } = await supabase
       .from('enquiries')
       .insert({
-        first_name: firstName,
-        last_name: lastName,
-        email,
-        phone,
-        location,
-        investment_timeline: timeline,
-        fund_capacity: fundCapacity,
+        first_name: raw.firstName,
+        last_name: raw.lastName,
+        email: raw.email,
+        phone: raw.phone,
+        location: raw.location,
+        investment_timeline: raw.timeline,
+        fund_capacity: raw.fundCapacity,
         status: 'new',
       });
 

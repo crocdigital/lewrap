@@ -1,6 +1,9 @@
 ---
 // No props needed - self-contained form
 import Button from "../components/atoms/Button.astro";
+
+// reCAPTCHA site key (same public key as ContactForm and WorkWithUsForm)
+const RECAPTCHA_SITE_KEY = "6Lex21IsAAAAAOsum82vt4qkrGeLYRSD6EDX4aqy";
 ---
 
 <div class="franchise-enquiry-form">
@@ -24,6 +27,21 @@ import Button from "../components/atoms/Button.astro";
     </div>
 
     <form id="franchise-form" class="space-y-6">
+        {/* Honeypot - hidden from people, bots fill it in and get silently dropped */}
+        <div
+            aria-hidden="true"
+            style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;"
+        >
+            <label for="company_website">Leave this field empty</label>
+            <input
+                type="text"
+                id="company_website"
+                name="company_website"
+                tabindex="-1"
+                autocomplete="off"
+            />
+        </div>
+
         {/* Step 1: Personal Info */}
         <div class="form-step active" data-step="1">
             <h3 class="text-xl font-cocogoose mb-4">Personal Information</h3>
@@ -160,6 +178,12 @@ import Button from "../components/atoms/Button.astro";
                 {/* Dynamic review content will be inserted here */}
             </div>
 
+            {/* reCAPTCHA - rendered when this step opens, see renderFranchiseRecaptcha */}
+            <div class="flex justify-center">
+                <div id="franchise-recaptcha" data-sitekey={RECAPTCHA_SITE_KEY}>
+                </div>
+            </div>
+
             {/* Back / Submit buttons */}
             <div class="flex gap-3 mt-6">
                 <Button
@@ -181,7 +205,62 @@ import Button from "../components/atoms/Button.astro";
 </div>
 
 <script>
+    declare const grecaptcha: any;
+
+    // Rendered only when step 4 opens and always addressed by its own widget
+    // ID, so it can never read the answer from another reCAPTCHA on the page.
+    let franchiseWidgetId: number | null = null;
+
+    function loadRecaptchaScript() {
+        if (document.querySelector('script[src*="recaptcha/api.js"]')) return;
+        const script = document.createElement("script");
+        script.src = "https://www.google.com/recaptcha/api.js";
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+    }
+
+    function renderFranchiseRecaptcha() {
+        const container = document.getElementById("franchise-recaptcha");
+        if (!container) return;
+        if (container.children.length > 0) return;
+
+        loadRecaptchaScript();
+
+        const checkAndRender = () => {
+            if (typeof grecaptcha !== "undefined" && grecaptcha.render) {
+                try {
+                    franchiseWidgetId = grecaptcha.render(container, {
+                        sitekey: container.getAttribute("data-sitekey"),
+                    });
+                } catch (e) {
+                    console.log("Franchise reCAPTCHA already rendered or error:", e);
+                }
+            } else {
+                setTimeout(checkAndRender, 100);
+            }
+        };
+
+        checkAndRender();
+    }
+
+    function getFranchiseRecaptchaToken(): string {
+        if (typeof grecaptcha === "undefined" || franchiseWidgetId === null) {
+            return "";
+        }
+        return grecaptcha.getResponse(franchiseWidgetId);
+    }
+
+    function resetFranchiseRecaptcha() {
+        if (typeof grecaptcha !== "undefined" && franchiseWidgetId !== null) {
+            grecaptcha.reset(franchiseWidgetId);
+        }
+    }
+
     document.addEventListener("astro:page-load", () => {
+        // New page, new DOM - forget the previous widget
+        franchiseWidgetId = null;
+
         const form = document.getElementById(
             "franchise-form",
         ) as HTMLFormElement;
@@ -270,6 +349,13 @@ import Button from "../components/atoms/Button.astro";
 
             hideMessage();
 
+            const recaptchaToken = getFranchiseRecaptchaToken();
+
+            if (!recaptchaToken) {
+                showMessage("Please complete the reCAPTCHA verification", "error");
+                return;
+            }
+
             // Disable submit button
             const originalButtonText = submitButton.textContent;
             submitButton.disabled = true;
@@ -277,7 +363,8 @@ import Button from "../components/atoms/Button.astro";
 
             try {
                 const formData = new FormData(form);
-                const data = Object.fromEntries(formData);
+                const data: Record<string, any> = Object.fromEntries(formData);
+                data["g-recaptcha-response"] = recaptchaToken;
 
                 // Send to API
                 const response = await fetch("/api/franchise-enquiry", {
@@ -297,12 +384,14 @@ import Button from "../components/atoms/Button.astro";
 
                     // Reset form and go back to step 1
                     form.reset();
+                    resetFranchiseRecaptcha();
                     setTimeout(() => {
                         goToStep(1);
                     }, 5000); // Give them time to read the message
                 } else {
                     // Error from server
                     showMessage(result.message, "error");
+                    resetFranchiseRecaptcha();
                 }
             } catch (error) {
                 console.error("Form submission error:", error);
@@ -340,6 +429,7 @@ import Button from "../components/atoms/Button.astro";
             // Update review on step 4
             if (step === 4) {
                 updateReview();
+                renderFranchiseRecaptcha();
             }
 
             currentStep = step;
@@ -361,7 +451,7 @@ import Button from "../components/atoms/Button.astro";
 
             let html = "";
             formData.forEach((value, key) => {
-                if (value) {
+                if (value && labels[key]) {
                     html += `<div><strong>${labels[key]}:</strong> ${value}</div>`;
                 }
             });
