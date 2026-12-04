@@ -26,4 +26,4 @@ image: /images/locations/le-wrap-selects-23-1.webp
 order_now_link: https://lewrap.redcatcloud.com.au/app/menu/
 featured: true
 ---
-**LeWrap is NOW OPEN in the Hills!** LeWrap Baulkham Hills is at Grove Square - The Hills. Find us outside near Commonwealth Bank. LeWrap serves fresh, flavour-packed wraps, plates, salads and baguettes to a vibrant, multicultural community. Known for its quick service, quality ingredients, and fully customisable menu.
+LeWrap Baulkham Hills is located at Grove Square - The Hills. Find us outside near Commonwealth Bank. LeWrap serves fresh, flavour-packed wraps, plates, salads and baguettes to a vibrant, multicultural community. Known for its quick service, quality ingredients, and fully customisable menu.
