@@ -1,7 +1,7 @@
 ---
 _schema: default
-title: LeWrap is Coming to Bass Hill Plaza
-seo_title: LeWrap is Coming to Bass Hill Plaza
+title: LeWrap Bass Hill NOW OPEN
+seo_title: LeWrap is now open at Bass Hill Plaza
 seo_description: ''
 seo_image: ''
 seo_keywords:
@@ -14,18 +14,14 @@ date: 2026-11-26T09:00:00+11:00
 preview_text: ''
 featured: true
 ---
-## LeWrap is Coming to Bass Hill Plaza
+## LeWrap is NOW OPEN at Bass Hill Plaza
 
-**Bass Hill, get ready! LeWrap is officially opening at Bass Hill Plaza on Wednesday, 25 November 2026, bringing our fresh, made-to-order goodness to the local community.**
+**LeWrap is officially open at Bass Hill Plaza, bringing our fresh, made-to-order goodness to the local community.**
 
 Whether you're looking for a quick lunch, a satisfying dinner or something between shopping trips, LeWrap Bass Hill has you covered.
 
-**Opening Wednesday, 25 November 2026**
+**Open on Wednesday, 25 November 2026**
 
 📍 **LeWrap Bass Hill Plaza**<br />753 Hume Highway, Bass Hill NSW 2197<br />Find us across from Four Seasons. <br />Open 9am - late!
 
-Come say hello, grab your LeWrap favourites and celebrate our newest opening with us!
-
-**Plus, we'll be giving away merch and freebies on opening day, so make sure you stop by!**
-
-**See you soon, Bass Hill!**
+Come say hello to the team, grab your LeWrap favourites and celebrate our newest opening with us!

@@ -1,9 +1,9 @@
 ---
 _schema: default
-seo_title: ''
-seo_description: ''
+seo_title: LeWrap Bass Hill
+seo_description: LeWrap is now open in Bass Hill Plaza, open late.
 seo_image: ''
-seo_keywords: ''
+seo_keywords: Bass Hill, Fresh Food, Food near me, wraps
 seo_robots: index, follow
 name: LeWrap Bass Hill
 address: Bass Hill Plaza, 753 Hume Hwy
@@ -22,7 +22,7 @@ hours:
   friday: 9:00am - 10:00pm
   saturday: 9:00am - 10:00pm
   sunday: 9:00am - 9:30pm
-image: /images/locations/groupshot-hands.webp
+image: /images/locations/basshill-storefront.webp
 order_now_link: https://lewrap.redcatcloud.com.au/app/menu/Situated on bustling
   Burwood Road in Belmore, LeWrap Belmore is the brand’s first shopfront
   location, serving fresh, flavour-packed wraps, plates, salads and baguettes to
