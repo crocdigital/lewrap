@@ -3,7 +3,7 @@ _schema: default
 seo_title: LeWrap Baulkham Hills
 seo_description: LeWrap Baulkham Hills is Now Open at the Grove Hills
 seo_image: ''
-seo_keywords: ''
+seo_keywords: Baulkham Hills, fresh food, food near me, wraps,
 seo_robots: index, follow
 name: LeWrap Baulkham Hills
 address: Grove Square - The Hills, 375-383 Windsor Road
