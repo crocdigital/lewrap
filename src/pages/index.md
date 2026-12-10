@@ -14,6 +14,9 @@ hero_slides:
   - image_desktop: /images/hero/website-catering1920x1080-3.png
     image_mobile: /images/hero/mobile1000x1000-catering.png
     alt: Catering
+  - image_desktop: /images/hero/website-headingimages-1920x1080-3.webp
+    image_mobile: /images/hero/website-mobile-image-abk-1000x1000-1.webp
+    alt: Gift Cards
 hero_heading:
 hero_cta1_text: Our food
 hero_cta1_link: /our-food
