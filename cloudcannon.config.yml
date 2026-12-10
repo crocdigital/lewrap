@@ -225,6 +225,28 @@ collections_config:
         comment: >-
           Drag to reorder. The order here is the order the sections appear on the
           Our Food page. A category with no items is hidden automatically.
+  footer:
+    path: src/data
+    glob:
+      - footer.json
+    name: Footer
+    icon: dock_to_bottom
+    disable_url: true
+    description: Edit the gift card button in the site footer.
+    _enabled_editors:
+      - data
+    disable_add: true
+    disable_add_folder: true
+    disable_file_actions: true
+    _inputs:
+      gift_card_text:
+        type: text
+        label: Gift card button text
+        comment: Leave blank to hide the button.
+      gift_card_link:
+        type: url
+        label: Gift card link
+        comment: Opens in a new tab. Leave blank to hide the button.
   faq:
     path: src/content/faq
     icon: help_outline
@@ -464,6 +486,8 @@ collections_config:
 data_config:
   food_categories:
     path: src/data/food-categories.json
+  footer:
+    path: src/data/footer.json
 
 _inputs:
   seo_title:

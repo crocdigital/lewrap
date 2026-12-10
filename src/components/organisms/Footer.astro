@@ -4,6 +4,13 @@ import leWrapLogo from "../../assets/brand/lewrap-white.svg";
 import InstagramBanner from "./InstagramBanner.astro";
 import SignupBanner from "./SignupBanner.astro";
 import AppBanner from "./AppBanner.astro";
+import Button from "../atoms/Button.astro";
+import footerData from "../../data/footer.json";
+
+// Client-editable in CloudCannon (src/data/footer.json). Blank text or link hides the button.
+const giftCardText = (footerData?.gift_card_text ?? "").trim();
+const giftCardLink = (footerData?.gift_card_link ?? "").trim();
+const showGiftCard = Boolean(giftCardText && giftCardLink);
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isHomepage = pathname === "/";
@@ -234,7 +241,13 @@ const isHomepage = pathname === "/";
                     </div>
                 </div>
 
-                <div class="col-span-2 md:col-span-4">
+                {/* Tagline gives up a column to the gift card button when it is shown */}
+                <div
+                    class:list={[
+                        "col-span-2",
+                        showGiftCard ? "md:col-span-3" : "md:col-span-4",
+                    ]}
+                >
                     <h3
                         class="text-4xl md:text-5xl leading-[110%] tracking-tighter font-bold opacity-30 text-center md:text-left -mt-1"
                     >
@@ -242,7 +255,23 @@ const isHomepage = pathname === "/";
                     </h3>
                 </div>
 
-                <div class="col-span-1 hidden md:block"></div>
+                {
+                    showGiftCard ? (
+                        <div class="col-span-2 flex justify-center md:justify-end md:items-start">
+                            <Button
+                                href={giftCardLink}
+                                variant="secondary"
+                                class="px-5 py-3 text-base lg:whitespace-nowrap lg:-mt-3.5 hover:bg-lewrap-green-dark"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                {giftCardText}
+                            </Button>
+                        </div>
+                    ) : (
+                        <div class="col-span-1 hidden md:block" />
+                    )
+                }
 
                 <div
                     class="col-span-1 flex flex-col gap-y-2 font-helvetica-condensed capitalize"
