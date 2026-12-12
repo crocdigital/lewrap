@@ -1,3 +1,19 @@
+---
+/*
+  InstagramBanner.astro
+  ---------------------
+  Pulls the latest 6 posts from the LeWrap Instagram account.
+
+  Posts are fetched from /api/instagram.json (a server-side route) so the
+  access token stays on the server and never reaches the browser. The token
+  lives in the INSTAGRAM_ACCESS_TOKEN env var in Vercel, so refreshing it is
+  an env var change and a redeploy, not a code change.
+
+  Loads lazily once the section approaches the viewport. If the feed fails
+  for any reason, the whole section hides itself rather than showing gaps.
+*/
+---
+
 <section class="my-12">
   <div class="container mx-auto px-4">
     <div
@@ -9,12 +25,6 @@
 </section>
 
 <script>
-  const businessId = "17841404569950384";
-  const token =
-    "EAATutGGg9KQBS0agP67viKZBq7WEKDTNsJfZBFIElzy1k8hU6IFdXerHYCacdtL9M40KYtR7NrfFJX8HHldghMZAo5ZCAh3UZCdIlSeZBScdrZB1Tr3xEOf7HSWBBMFHDuozLzQrD5iFRSHe5ZBfZBBB7GQUBpjXb3Ux9tov8LIEsYYMYc08tqZChIjjaODO0btgZDZD";
-  const fields = "media_type,media_url,thumbnail_url,permalink";
-  const limit = 6;
-
   let feedLoaded = false;
 
   async function initInstaFeed() {
@@ -25,52 +35,47 @@
     feedLoaded = true;
 
     try {
-      const url = `https://graph.facebook.com/v19.0/${businessId}/media?fields=${fields}&access_token=${token}&limit=${limit}`;
-      const response = await fetch(url);
-
-      if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
+      const response = await fetch("/api/instagram.json");
+      if (!response.ok) throw new Error(`Feed error: ${response.status}`);
 
       const data = await response.json();
+      const posts = data?.posts || [];
 
-      if (data?.data) {
-        container.innerHTML = "";
+      if (posts.length === 0) throw new Error("No posts returned");
 
-        data.data.forEach((post: any, i: number) => {
-          const imageUrl =
-            post.media_type === "VIDEO" ? post.thumbnail_url : post.media_url;
-          if (!imageUrl) return;
+      container.innerHTML = "";
 
-          const link = document.createElement("a");
-          link.href = post.permalink;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.setAttribute("aria-label", "View on Instagram");
+      posts.forEach((post: any, i: number) => {
+        const link = document.createElement("a");
+        link.href = post.permalink;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", "View on Instagram");
 
-          let classString =
-            "block relative aspect-square bg-gray-100 group opacity-0 translate-y-8 transition-all duration-700 ease-out";
-          if (i === 5) classString += " md:hidden";
+        let classString =
+          "block relative aspect-square bg-gray-100 group opacity-0 translate-y-8 transition-all duration-700 ease-out";
+        if (i === 5) classString += " md:hidden";
 
-          link.className = classString;
-          link.style.transitionDelay = `${i * 100}ms`;
+        link.className = classString;
+        link.style.transitionDelay = `${i * 100}ms`;
 
-          const img = document.createElement("img");
-          img.src = imageUrl;
-          img.alt = "Instagram Post";
-          img.loading = "lazy";
-          img.className =
-            "w-full h-full object-cover transition-all duration-500 group-hover:scale-110 rounded-xl";
+        const img = document.createElement("img");
+        img.src = post.image;
+        img.alt = "Instagram Post";
+        img.loading = "lazy";
+        img.className =
+          "w-full h-full object-cover transition-all duration-500 group-hover:scale-110 rounded-xl";
 
-          link.appendChild(img);
-          container.appendChild(link);
-        });
+        link.appendChild(img);
+        container.appendChild(link);
+      });
 
-        requestAnimationFrame(() => {
-          const items = container.querySelectorAll("a");
-          items.forEach((item) =>
-            item.classList.remove("opacity-0", "translate-y-8"),
-          );
-        });
-      }
+      requestAnimationFrame(() => {
+        const items = container.querySelectorAll("a");
+        items.forEach((item) =>
+          item.classList.remove("opacity-0", "translate-y-8"),
+        );
+      });
     } catch (error) {
       console.error("Instagram Feed Error:", error);
       if (container.parentElement)
