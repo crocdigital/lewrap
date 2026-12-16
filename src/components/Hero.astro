@@ -99,14 +99,14 @@ const heroImageToPreload = hero_bg_image_mobile || hero_bg_image;
                 <div class="w-full md:w-[75%] flex flex-wrap gap-2 md:gap-4 justify-center">
                     <Button
                         href="#latest-deals"
-                        class="btn-lewrap bg-lewrap-green-dark px-4 py-1 text-base leading-loose"
+                        class="btn-lewrap bg-lewrap-green-dark px-4 py-1 text-xl leading-loose extra-black-subtle"
                     >
                         Latest deals
                     </Button>
                     {food_cat_links.map((category: { id: string; name: string }) => (
                         <Button
                             href={`#${category.id}`}
-                            class="btn-lewrap px-4 py-1 text-base leading-loose"
+                            class="btn-lewrap px-4 py-1 text-xl leading-loose extra-black-subtle"
                         >
                             {` ${category.name} `}
                         </Button>

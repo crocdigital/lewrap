@@ -33,20 +33,27 @@
    approximate an Extra Black cut. paint-order keeps the fill on top so the
    counters stay as open as possible. Intended for display text, not body copy. */
 @utility text-extra-black {
-  -webkit-text-stroke: 0.8px currentColor;
+  -webkit-text-stroke: var(--extra-black-width, 0.8px) currentColor;
   paint-order: stroke fill;
+}
+
+/* Lighter stroke, for smaller display text where the full 0.8px closes up
+   the counters. Sets only the custom property, so it applies regardless of
+   the order Tailwind emits the utilities in. */
+@utility extra-black-subtle {
+  --extra-black-width: 0.5px;
 }
 
 /* Button variants */
 @utility btn-lewrap {
   @apply px-5 py-3 md:px-8 md:py-4 bg-lewrap-green text-white rounded-full font-helvetica-condensed font-black text-xl md:text-2xl capitalize hover:bg-lewrap-green-dark hover:text-lewrap-green duration-200 hover:scale-105 w-fit inline-block text-center;
-  -webkit-text-stroke: 0.8px currentColor;
+  -webkit-text-stroke: var(--extra-black-width, 0.8px) currentColor;
   paint-order: stroke fill;
 }
 
 @utility btn-lewrap-secondary {
   @apply px-5 py-3 md:px-8 md:py-4 bg-lewrap-green-dark border-4 border-lewrap-green text-white rounded-full font-helvetica-condensed font-black text-xl md:text-2xl hover:bg-lewrap-green hover:text-white uppercase duration-200 hover:scale-105 w-fit inline-block text-center;
-  -webkit-text-stroke: 0.8px currentColor;
+  -webkit-text-stroke: var(--extra-black-width, 0.8px) currentColor;
   paint-order: stroke fill;
 }
 
