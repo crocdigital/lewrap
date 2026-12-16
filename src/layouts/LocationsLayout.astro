@@ -261,23 +261,29 @@ const {
             if (!input || !searchBtn || !clearBtn || !message || !heading)
                 return;
 
+            // The message scrim is dark by default and tinted red for the two
+            // error states. Styling otherwise lives in the markup.
+            const setMessage = (text, isError = false) => {
+                message.textContent = text;
+                message.classList.toggle("bg-lewrap-red/70", isError);
+                message.classList.toggle("bg-black/50", !isError);
+            };
+
             searchBtn.addEventListener("click", () => {
                 const postcode = input.value.trim();
 
                 if (!postcode || postcode.length !== 4) {
-                    message.textContent =
-                        "⚠️ Please enter a valid 4-digit postcode";
-                    message.className =
-                        "text-sm md:text-lg text-center text-red-600 mt-4";
+                    setMessage("⚠️ Please enter a valid 4-digit postcode", true);
                     return;
                 }
 
                 const userCoords = postcodeCoords[postcode];
 
                 if (!userCoords) {
-                    message.textContent = `⚠️ Postcode ${postcode} not found. Try another postcode.`;
-                    message.className =
-                        "text-sm md:text-lg text-center text-orange-600 mt-4";
+                    setMessage(
+                        `⚠️ Postcode ${postcode} not found. Try another postcode.`,
+                        true,
+                    );
                     return;
                 }
 
@@ -295,9 +301,7 @@ const {
 
                 renderLocations(locationsWithDistance);
 
-                message.textContent = `✅ Showing locations nearest to ${postcode}`;
-                message.className =
-                    "text-sm md:text-lg text-center text-white/90 font-semibold mt-4";
+                setMessage(`✅ Showing locations nearest to ${postcode}`);
 
                 heading.textContent = `Locations near ${postcode} (${locationsData.length})`;
 
@@ -307,10 +311,7 @@ const {
             clearBtn.addEventListener("click", () => {
                 input.value = "";
                 renderLocations(locationsData);
-                message.textContent =
-                    "We'll show you the closest LeWrap locations";
-                message.className =
-                    "text-sm md:text-lg text-white/90 mt-4 text-center";
+                setMessage("We'll show you the closest LeWrap locations");
                 heading.textContent = `Our locations (${locationsData.length})`;
                 clearBtn.classList.add("hidden");
             });
