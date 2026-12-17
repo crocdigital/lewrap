@@ -26,19 +26,19 @@ const isHomepage = pathname === "/";
         <section
             class="bg-lewrap-green rounded-b-2xl px-10 py-8 pb-18 mb-8 flex flex-col gap-y-10 text-white"
         >
-            <div class="grid grid-cols-2 md:grid-cols-8 gap-10 mt-8">
-                <div class="col-span-2 md:col-span-1">
+            <div class="grid grid-cols-2 xl:grid-cols-8 gap-10 mt-8">
+                <div class="col-span-2 xl:col-span-1">
                     <a href="/">
                         <Image
                             src={leWrapLogo}
                             alt="LeWrap"
-                            class="mx-auto md:mx-0 w-[157px] h-[46px]"
+                            class="mx-auto xl:mx-0 w-[157px] h-[46px]"
                         />
                     </a>
 
                     {/* Social Icons */}
                     <div
-                        class="flex gap-x-6 justify-center md:justify-start shrink-0 mt-4"
+                        class="flex gap-x-6 justify-center xl:justify-start shrink-0 mt-4"
                     >
                         <a
                             href="https://www.instagram.com/lewrap_official"
@@ -116,13 +116,13 @@ const isHomepage = pathname === "/";
                     {/* Download app */}
                     <div class="mt-10">
                         <h4
-                            class="font-helvetica-condensed font-black text-extra-black extra-black-fine tracking-wider leading-tight text-sm text-center md:text-left xl:whitespace-nowrap"
+                            class="font-helvetica-condensed font-black text-extra-black extra-black-fine tracking-wider leading-tight text-sm text-center xl:text-left xl:whitespace-nowrap"
                         >
                             Download the LeWrap App
                         </h4>
 
                         <div
-                            class="flex flex-row gap-x-6 mt-4 justify-center md:justify-start"
+                            class="flex flex-row gap-x-6 mt-4 justify-center xl:justify-start"
                         >
                             <a
                                 href="https://apps.apple.com/au/app/lewrap-au/id6751012450"
@@ -245,11 +245,11 @@ const isHomepage = pathname === "/";
                 <div
                     class:list={[
                         "col-span-2 xl:pl-12",
-                        showGiftCard ? "md:col-span-3" : "md:col-span-4",
+                        showGiftCard ? "xl:col-span-3" : "xl:col-span-4",
                     ]}
                 >
                     <h3
-                        class="text-4xl md:text-5xl leading-[110%] tracking-tighter font-bold opacity-30 text-center md:text-left -mt-1"
+                        class="text-4xl md:text-5xl leading-[110%] tracking-tighter font-bold opacity-30 text-center xl:text-left -mt-1"
                     >
                         Fresh, high quality, delicious meals without the wait.
                     </h3>
@@ -257,7 +257,7 @@ const isHomepage = pathname === "/";
 
                 {
                     showGiftCard ? (
-                        <div class="col-span-2 flex justify-center md:justify-end md:items-start">
+                        <div class="col-span-2 flex justify-center xl:justify-end xl:items-start">
                             <Button
                                 href={giftCardLink}
                                 variant="secondary"
@@ -269,7 +269,7 @@ const isHomepage = pathname === "/";
                             </Button>
                         </div>
                     ) : (
-                        <div class="col-span-1 hidden md:block" />
+                        <div class="col-span-1 hidden xl:block" />
                     )
                 }
 
@@ -364,14 +364,14 @@ const isHomepage = pathname === "/";
             </div>
 
             <div
-                class="flex flex-col md:flex-row mt-20 justify-between text-center gap-2 text-white"
+                class="flex flex-col xl:flex-row mt-20 justify-between text-center gap-2 text-white"
             >
                 <span class="text-white/70">
                     &copy; {new Date().getFullYear()} Retail Systems Group Ltd. All
                     rights reserved.
                 </span>
                 <span
-                    class="flex flex-row items-center gap-x-1 text-white/70 mx-auto md:mx-0 whitespace-nowrap"
+                    class="flex flex-row items-center gap-x-1 text-white/70 mx-auto xl:mx-0 whitespace-nowrap"
                 >
                     Designed &amp; coded with{" "}
                     <svg

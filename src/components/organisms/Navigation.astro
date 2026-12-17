@@ -9,7 +9,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 >
     <nav
         id="main-nav"
-        class="relative bg-white text-lewrap-off-black rounded-full px-6 py-6 md:py-5 flex items-center shadow-lg pointer-events-auto max-w-screen-2xl md:justify-start justify-between box-border overflow-hidden opacity-0"
+        class="relative bg-white text-lewrap-off-black rounded-full px-6 py-6 md:py-5 flex items-center shadow-lg pointer-events-auto max-w-screen-2xl xl:justify-start justify-between box-border overflow-hidden opacity-0"
         style="width: auto; transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);"
     >
         {/* Logo */}
@@ -23,7 +23,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 
         {/* Social Icons - Desktop */}
         <div
-            class="hidden md:flex items-center gap-3 shrink-0 ml-5 nav-socials-desktop"
+            class="hidden xl:flex items-center gap-3 shrink-0 ml-5 nav-socials-desktop"
         >
             <a
                 href="https://www.instagram.com/lewrap_official"
@@ -99,7 +99,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 
         {/* Social Icons - Mobile: centered absolutely */}
         <div
-            class="md:hidden absolute left-1/2 -translate-x-1/2 flex items-center gap-5 nav-socials-mobile"
+            class="xl:hidden absolute left-1/2 -translate-x-1/2 flex items-center gap-5 nav-socials-mobile"
         >
             <a
                 href="https://www.instagram.com/lewrap_official"
@@ -174,11 +174,11 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
         </div>
 
         {/* Spacer - Desktop only */}
-        <div class="hidden md:flex flex-grow nav-spacer"></div>
+        <div class="hidden xl:flex flex-grow nav-spacer"></div>
 
         {/* Desktop Menu */}
         <div
-            class="hidden md:flex items-center gap-5 shrink-0 whitespace-nowrap text-lg text-lewrap-green-dark capitalize"
+            class="hidden xl:flex items-center gap-5 shrink-0 whitespace-nowrap text-lg text-lewrap-green-dark capitalize"
         >
             <a
                 href="/our-story"
@@ -274,7 +274,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
         {/* Mobile Hamburger Button */}
         <button
             id="mobile-menu-btn"
-            class="md:hidden flex flex-col gap-1.5 w-6 h-6 justify-center items-end shrink-0"
+            class="xl:hidden flex flex-col gap-1.5 w-6 h-6 justify-center items-end shrink-0"
             aria-label="Toggle menu"
         >
             <span
@@ -293,7 +293,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 {/* Mobile Menu Dropdown - Full Screen */}
 <div
     id="mobile-menu-overlay"
-    class="md:hidden fixed inset-0 z-40 bg-white transition-opacity duration-300 opacity-0 pointer-events-none"
+    class="xl:hidden fixed inset-0 z-40 bg-white transition-opacity duration-300 opacity-0 pointer-events-none"
 >
     <div
         class="flex flex-col items-center justify-center h-full px-8 gap-5 pt-24 capitalize"
@@ -405,7 +405,9 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
         let isScrolled = window.scrollY > 50;
         let contentWidth = 0;
         let expandedWidth = 0;
-        let isMobile = window.innerWidth < 768;
+        // Must match the xl: breakpoint used for the desktop nav above.
+        const MOBILE_NAV_MAX = 1280;
+        let isMobile = window.innerWidth < MOBILE_NAV_MAX;
 
         function toggleMobileMenu(open: boolean) {
             isMobileMenuOpen = open;
@@ -470,7 +472,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
         function updateWidths() {
             if (!nav) return;
 
-            isMobile = window.innerWidth < 768;
+            isMobile = window.innerWidth < MOBILE_NAV_MAX;
 
             // Calculate natural content width
             const children = Array.from(nav.children).filter(
