@@ -34,9 +34,9 @@ Planning a visit to LeWrap over the festive season? Check out our holiday tradin
 
 **Liverpool**<br />24 DEC 8am - 5pm<br />25 DEC Closed<br />26 DEC 8am - 6pm<br />28 DEC 10am - 5pm<br />31 DEC 8am - 5:30pm<br />1 JAN 10am - 5pm
 
-**Macquarie Park**<br />24 DEC 9:30am - 5pm<br />25 DEC Closed<br />26 DEC 9am - 6pm<br />28 DEC Normal Hours<br />31 DEC 9:30am - 6pm<br />1 JAN 10am - 6pm
+**Macquarie Park**<br />24 DEC 9:30am - 5pm<br />25 DEC Closed<br />26 DEC 9am - 6pm<br />28 DEC 9:30am - 7:30pm<br />31 DEC 9:30am - 6pm<br />1 JAN 10am - 6pm
 
-**Merrylands**<br />24 DEC 9am - 5:30pm<br />25 DEC Closed<br />26 DEC 10am - 5pm<br />28 DEC 10am - 4pm<br />31 DEC Normal Hours<br />1 JAN 10am - 4pm
+**Merrylands**<br />24 DEC 9am - 5:30pm<br />25 DEC Closed<br />26 DEC 10am - 5pm<br />28 DEC 10am - 4pm<br />31 DEC 9am - 9pm<br />1 JAN 10am - 4pm
 
 **Miranda**<br />24 DEC 9am - 6pm<br />25 DEC Closed<br />26 DEC 9am - 7pm<br />28 DEC 10am - 6pm<br />31 DEC 9:30am - 6pm<br />1 JAN 10am - 6pm
 
