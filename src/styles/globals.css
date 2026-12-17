@@ -44,17 +44,24 @@
   --extra-black-width: 0.5px;
 }
 
+/* Finest stroke, for 14-16px text where even 0.5px closes up the counters. */
+@utility extra-black-fine {
+  --extra-black-width: 0.3px;
+}
+
 /* Button variants */
 @utility btn-lewrap {
   @apply px-5 py-3 md:px-8 md:py-4 bg-lewrap-green text-white rounded-full font-helvetica-condensed font-black text-xl md:text-2xl capitalize hover:bg-lewrap-green-dark hover:text-lewrap-green duration-200 hover:scale-105 w-fit inline-block text-center;
   -webkit-text-stroke: var(--extra-black-width, 0.8px) currentColor;
   paint-order: stroke fill;
+  letter-spacing: 0.05em;
 }
 
 @utility btn-lewrap-secondary {
   @apply px-5 py-3 md:px-8 md:py-4 bg-lewrap-green-dark border-4 border-lewrap-green text-white rounded-full font-helvetica-condensed font-black text-xl md:text-2xl hover:bg-lewrap-green hover:text-white uppercase duration-200 hover:scale-105 w-fit inline-block text-center;
   -webkit-text-stroke: var(--extra-black-width, 0.8px) currentColor;
   paint-order: stroke fill;
+  letter-spacing: 0.05em;
 }
 
 /* WYSIWYG Content Styles */
