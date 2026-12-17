@@ -16,43 +16,43 @@ featured: true
 ---
 ## Holiday Trading Hours
 
-Planning a visit to LeWrap over the festive season? Check out our holiday trading hours below to find out when your local LeWrap is open.<br /><br />**Bankstown**<br />24 DEC 9am - 7pm<br />25 DEC Closed<br />26 DEC 10am - 5pm<br />28 DEC 10am - 4pm<br />31 DEC 9am - 9pm<br />1 JAN 10am - 4pm
+Planning a visit to LeWrap over the festive season? Check out our holiday trading hours below to find out when your local LeWrap is open.<br /><br />**Bankstown**<br />24 DEC 9am - 7pm<br />25 DEC Closed<br />26 DEC 10am - 5pm<br />28 DEC 10am - 4pm<br />31 DEC 9am - 9pm<br />1 JAN Closed
 
-**Bass Hill**<br />24 DEC 9am - 10pm<br />25 DEC Closed<br />26 DEC 9am - 10pm<br />28 DEC 9am - 9pm<br />31 DEC 9am - 10pm<br />1 JAN 9am - 10pm
+**Bass Hill**<br />24 DEC 9am - 10pm<br />25 DEC Closed<br />26 DEC 9am - 10pm<br />28 DEC 9am - 9pm<br />31 DEC 9am - 10pm<br />1 JAN Closed
 
 **Baulkham Hills**<br />24 DEC 9:30am - 5pm<br />25 DEC Closed<br />26 DEC Closed<br />28 DEC 9:30am - 9:30pm<br />31 DEC 9:30am - 9:30pm<br />1 JAN 10am - 8pm
 
 **Belmore**<br />24 DEC 9:30am - 9:30pm<br />25 DEC Closed<br />26 DEC 9:30am - 9:30pm<br />28 DEC 9:30am - 9:30pm<br />31 DEC 9:30am - 9:30pm<br />1 JAN Closed
 
-**Burwood**<br />24 DEC 9am - 6pm<br />25 DEC Closed<br />26 DEC 9am - 6pm<br />28 DEC 10am - 6pm<br />31 DEC 9am - 6pm<br />1 JAN 10am - 6pm
+**Burwood**<br />24 DEC 9am - 6pm<br />25 DEC Closed<br />26 DEC 9am - 6pm<br />28 DEC 10am - 6pm<br />31 DEC 9am - 6pm<br />1 JAN Closed
 
-**Campbelltown**<br />24 DEC 9am - 5:30pm<br />25 DEC Closed<br />26 DEC 9am - 8pm<br />28 DEC 9am - 4pm<br />31 DEC 9am - 5:30pm<br />1 JAN 10am - 4pm
+**Campbelltown**<br />24 DEC 9am - 5:30pm<br />25 DEC Closed<br />26 DEC 9am - 8pm<br />28 DEC 9am - 4pm<br />31 DEC 9am - 5:30pm<br />1 JAN Closed
 
-**Chermside**<br />24 DEC 9am - 6pm<br />25 DEC Closed<br />26 DEC 9:30am - 6pm<br />28 DEC 10am - 5pm<br />31 DEC 9:30am - 5:30pm<br />1 JAN 10am - 5pm
+**Chermside**<br />24 DEC 9am - 6pm<br />25 DEC Closed<br />26 DEC 9:30am - 6pm<br />28 DEC 10am - 5pm<br />31 DEC 9:30am - 5:30pm<br />1 JAN Closed
 
 **ECQ**<br />24 DEC 10am - 6pm<br />25 DEC Closed<br />26 DEC TBC - 10pm<br />28 DEC 10am - 5pm<br />31 DEC 10am - 7pm<br />1 JAN 10am - 6pm
 
-**Liverpool**<br />24 DEC 8am - 5pm<br />25 DEC Closed<br />26 DEC 8am - 6pm<br />28 DEC 10am - 5pm<br />31 DEC 8am - 5:30pm<br />1 JAN 10am - 5pm
+**Liverpool**<br />24 DEC 8am - 5pm<br />25 DEC Closed<br />26 DEC 8am - 6pm<br />28 DEC 10am - 5pm<br />31 DEC 8am - 5:30pm<br />1 JAN Closed
 
-**Macquarie Park**<br />24 DEC 9:30am - 5pm<br />25 DEC Closed<br />26 DEC 9am - 6pm<br />28 DEC 9:30am - 7:30pm<br />31 DEC 9:30am - 6pm<br />1 JAN 10am - 6pm
+**Macquarie Park**<br />24 DEC 9:30am - 5pm<br />25 DEC Closed<br />26 DEC 9am - 6pm<br />28 DEC 9:30am - 7:30pm<br />31 DEC 9:30am - 6pm<br />1 JAN Closed
 
-**Merrylands**<br />24 DEC 9am - 5:30pm<br />25 DEC Closed<br />26 DEC 10am - 5pm<br />28 DEC 10am - 4pm<br />31 DEC 9am - 9pm<br />1 JAN 10am - 4pm
+**Merrylands**<br />24 DEC 9am - 5:30pm<br />25 DEC Closed<br />26 DEC 10am - 5pm<br />28 DEC 10am - 4pm<br />31 DEC 9am - 9pm<br />1 JAN Closed
 
 **Miranda**<br />24 DEC 9am - 6pm<br />25 DEC Closed<br />26 DEC 9am - 7pm<br />28 DEC 10am - 6pm<br />31 DEC 9:30am - 6pm<br />1 JAN 10am - 6pm
 
-**Narellan**<br />24 DEC 9am - 5:30pm<br />25 DEC Closed<br />26 DEC 10am - 4pm<br />28 DEC 10am - 4pm<br />31 DEC 9am - 5:30pm<br />1 JAN 10am - 4pm
+**Narellan**<br />24 DEC 9am - 5:30pm<br />25 DEC Closed<br />26 DEC 10am - 4pm<br />28 DEC 10am - 4pm<br />31 DEC 9am - 5:30pm<br />1 JAN Closed
 
 **Newtown**<br />24 DEC 10:30am - 10:30pm<br />25 DEC 11am - 9pm<br />26 DEC 10:30am - 10:30pm<br />28 DEC 10:30am - 10:30pm<br />31 DEC 10:30am - 10:30pm<br />1 JAN 10:30am - midnight
 
-**Parramatta Level 5**<br />24 DEC 9am - 6pm<br />25 DEC Closed<br />26 DEC 9am - 9pm<br />28 DEC 10am - 6pm<br />31 DEC 9:30am - 6pm<br />1 JAN 10am - 6pm
+**Parramatta Level 5**<br />24 DEC 9am - 6pm<br />25 DEC Closed<br />26 DEC 9am - 9pm<br />28 DEC 10am - 6pm<br />31 DEC 9:30am - 6pm<br />1 JAN Closed
 
-**Penrith**<br />24 DEC 9am - 5:30pm<br />25 DEC Closed<br />26 DEC 9am - 6pm<br />28 DEC 10am - 5pm<br />31 DEC 9am - 6pm<br />1 JAN 10am - 5pm
+**Penrith**<br />24 DEC 9am - 5:30pm<br />25 DEC Closed<br />26 DEC 9am - 6pm<br />28 DEC 10am - 5pm<br />31 DEC 9am - 6pm<br />1 JAN Closed
 
 **Revesby**<br />24 DEC 9:30am - 5:30pm<br />25 DEC Closed<br />26 DEC 10am - 4pm<br />28 DEC 9:30am - 9:30pm<br />31 DEC 9:30am - 9:30pm<br />1 JAN Closed
 
 **Rhodes**<br />24 DEC 9am - 5pm<br />25 DEC Closed<br />26 DEC 10am - 5pm<br />28 DEC 9am - 5pm<br />31 DEC 9am - 6pm<br />1 JAN Closed
 
-**Roselands**<br />24 DEC 9am - 5:30pm<br />25 DEC Closed<br />26 DEC 10am - 4pm<br />28 DEC 10am - 4pm<br />31 DEC 9:30am - 9pm<br />1 JAN 10am - 4pm
+**Roselands**<br />24 DEC 9am - 5:30pm<br />25 DEC Closed<br />26 DEC 10am - 4pm<br />28 DEC 10am - 4pm<br />31 DEC 9:30am - 9pm<br />1 JAN Closed
 
 **Shellharbour**<br />24 DEC 9:30am - 5:30pm<br />25 DEC Closed<br />26 DEC 10am - 5pm<br />28 DEC 10am - 4pm<br />31 DEC 9am - 5:30pm<br />1 JAN 10am - 4pm
 
@@ -60,6 +60,6 @@ Planning a visit to LeWrap over the festive season? Check out our holiday tradin
 
 **Tuggerah**<br />24 DEC 9am - 5pm<br />25 DEC Closed<br />26 DEC 9am - 6pm<br />28 DEC 10am - 5pm<br />31 DEC 9am - 5:30pm<br />1 JAN 10am - 5pm
 
-**Warringah**<br />24 DEC 9:30am - 5:30pm<br />25 DEC Closed<br />26 DEC 9:30am - 6pm<br />28 DEC 10am - 5pm<br />31 DEC 9:30am - 5:30pm<br />1 JAN 10am - 5pm
+**Warringah**<br />24 DEC 9:30am - 5:30pm<br />25 DEC Closed<br />26 DEC 9:30am - 6pm<br />28 DEC 10am - 5pm<br />31 DEC 9:30am - 5:30pm<br />1 JAN Closed
 
-**Wetherill Park**<br />24 DEC 9am - 5:30pm<br />25 DEC Closed<br />26 DEC 10am - 4pm<br />28 DEC 10am - 4pm<br />31 DEC 9am - 5:30pm<br />1 JAN 10am - 4pm
+**Wetherill Park**<br />24 DEC 9am - 5:30pm<br />25 DEC Closed<br />26 DEC 10am - 4pm<br />28 DEC 10am - 4pm<br />31 DEC 9am - 5:30pm<br />1 JAN Closed
