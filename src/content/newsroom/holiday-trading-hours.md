@@ -7,8 +7,8 @@ seo_image: ''
 seo_keywords: holiday trading hours, lewrap hours
 seo_robots: index, follow
 seo_canonical: ''
-hero_image: /images/newsroom/lewrap-holiday-1920x1080.webp
-hero_image_mobile: /images/newsroom/lewrap-holiday-1000x1000.webp
+hero_image: /images/newsroom/lewrap-festive-no-logo-1920x1080.webp
+hero_image_mobile: /images/newsroom/lewrap-festive-no-logo-1000x1000.webp
 category: Updates
 date: 2026-12-17T00:00:00+11:00
 preview_text: Check your local store Holiday Hours
